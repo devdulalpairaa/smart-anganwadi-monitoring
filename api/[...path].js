@@ -1,4 +1,4 @@
-import { app, connectDatabase } from "../backend/index.js";
+﻿import { app, connectDatabase } from "../backend/index.js";
 
 export default async function handler(req, res) {
   try {
@@ -6,6 +6,8 @@ export default async function handler(req, res) {
     return app(req, res);
   } catch (error) {
     console.error("Could not connect to MongoDB:", error.message);
-    return res.status(503).json({ message: "The service is temporarily unavailable." });
+    return res.status(503).json({
+      message: "The service is temporarily unavailable."
+    });
   }
 }
